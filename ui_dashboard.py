@@ -1,6 +1,15 @@
 import sqlite3
-from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QGridLayout, QFrame, QPushButton
-from PyQt6.QtGui import QFont
+from PyQt6.QtWidgets import (
+    QWidget,
+    QVBoxLayout,
+    QHBoxLayout,
+    QLabel,
+    QGridLayout,
+    QFrame,
+    QPushButton,
+    QGraphicsDropShadowEffect,
+)
+from PyQt6.QtGui import QFont, QColor
 from PyQt6.QtCore import Qt
 
 class DashboardPage(QWidget):
@@ -51,6 +60,18 @@ class DashboardPage(QWidget):
         title_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(value_label)
         layout.addWidget(title_label)
+        widget.setStyleSheet(
+            """
+            QFrame { border: 1px solid #444; border-radius: 6px; background-color: #2b2b2b; }
+            QLabel#valueLabel { font-size: 28pt; color: #00acc1; }
+            QLabel { color: #f0f0f0; }
+            """
+        )
+        shadow = QGraphicsDropShadowEffect(widget)
+        shadow.setBlurRadius(15)
+        shadow.setOffset(0, 0)
+        shadow.setColor(QColor(0, 0, 0, 160))
+        widget.setGraphicsEffect(shadow)
         return widget
 
     def refresh_data(self):

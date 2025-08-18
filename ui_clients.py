@@ -2,13 +2,13 @@ import sqlite3
 import os
 import shutil
 from datetime import datetime
-from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QStackedWidget, 
-                             QLabel, QTableWidget, QTableWidgetItem, QFormLayout, QLineEdit, 
-                             QMessageBox, QTextEdit, QTabWidget, QHeaderView, 
+from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QStackedWidget,
+                             QLabel, QTableWidget, QTableWidgetItem, QFormLayout, QLineEdit,
+                             QMessageBox, QTextEdit, QTabWidget, QHeaderView,
                              QInputDialog, QSplitter, QDialog, QDialogButtonBox,
                              QDateEdit, QRadioButton, QDoubleSpinBox, QButtonGroup, QFileDialog,
-                             QFrame, QScrollArea, QListWidget, QListWidgetItem)
-from PyQt6.QtGui import QFont
+                             QFrame, QScrollArea, QListWidget, QListWidgetItem, QGraphicsDropShadowEffect)
+from PyQt6.QtGui import QFont, QColor
 from PyQt6.QtCore import Qt, QDate
 
 class DocumentCardWidget(QFrame):
@@ -26,9 +26,15 @@ class DocumentCardWidget(QFrame):
         statut_color = statut_colors.get(statut, "#000000")
 
         self.setStyleSheet(f"""
-            QFrame {{ border: 1px solid #e0e0e0; border-radius: 5px; background-color: white; }}
+            QFrame {{ border: 1px solid #444; border-radius: 6px; background-color: #2b2b2b; }}
             #statutLabel {{ color: {statut_color}; font-weight: bold; }}
         """)
+
+        shadow = QGraphicsDropShadowEffect(self)
+        shadow.setBlurRadius(10)
+        shadow.setOffset(0, 0)
+        shadow.setColor(QColor(0, 0, 0, 160))
+        self.setGraphicsEffect(shadow)
 
         main_layout = QHBoxLayout(self)
         info_layout = QVBoxLayout()
@@ -70,9 +76,15 @@ class ClientListCardWidget(QFrame):
         main_layout.addWidget(tel_label)
         
         self.setStyleSheet("""
-            QFrame {{ border: 1px solid #e0e0e0; border-radius: 5px; background-color: white; padding: 8px; }}
-            QFrame:hover {{ background-color: #f5f5f5; }}
+            QFrame { border: 1px solid #444; border-radius: 6px; background-color: #2b2b2b; padding: 8px; }
+            QFrame:hover { background-color: #323232; }
         """)
+
+        shadow = QGraphicsDropShadowEffect(self)
+        shadow.setBlurRadius(8)
+        shadow.setOffset(0, 0)
+        shadow.setColor(QColor(0, 0, 0, 160))
+        self.setGraphicsEffect(shadow)
 
     def get_searchable_text(self):
         return f"{self.nom} {self.prenom} {self.email} {self.telephone}".lower()
