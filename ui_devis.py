@@ -16,7 +16,7 @@ class CatalogueSelectionDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setWindowTitle("Sélectionner un produit du Catalogue")
-        self.setMinimumSize(600, 400)
+        self.setMinimumSize(800, 500)
         self.layout = QVBoxLayout(self)
         self.table = QTableWidget()
         self.table.setColumnCount(4)
