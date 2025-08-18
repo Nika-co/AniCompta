@@ -410,7 +410,12 @@ class AddClientDialog(QDialog):
         }
         missing_fields = [label for key, label in required_fields.items() if not data[key]]
         if missing_fields:
-            QMessageBox.warning(self, "Champs Manquants", f"Les champs suivants sont obligatoires :\n\n- {'\n- '.join(missing_fields)}")
+            missing_list = "\n- ".join(missing_fields)
+            QMessageBox.warning(
+                self,
+                "Champs Manquants",
+                f"Les champs suivants sont obligatoires :\n\n- {missing_list}"
+            )
             return
         super().accept()
 
@@ -492,6 +497,8 @@ class ClientDetailWidget(QWidget):
         self.animaux_table.setHorizontalHeaderLabels(["ID", "Nom", "Espèce", "Race"])
         self.animaux_table.setColumnHidden(0, True)
         self.animaux_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.animaux_table.setAlternatingRowColors(True)
+        self.animaux_table.setStyleSheet("alternate-background-color: #f5f5f5;")
         self.animaux_table.itemSelectionChanged.connect(self.update_animal_buttons_state)
         layout.addWidget(self.animaux_table)
         
@@ -546,6 +553,8 @@ class ClientDetailWidget(QWidget):
         self.credits_table.setColumnCount(4)
         self.credits_table.setHorizontalHeaderLabels(["Crédit", "Valeur Restante", "Valeur Initiale", "Date d'achat"])
         self.credits_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.credits_table.setAlternatingRowColors(True)
+        self.credits_table.setStyleSheet("alternate-background-color: #f5f5f5;")
         layout.addWidget(self.credits_table)
         use_credit_button = QPushButton("➖ Utiliser le crédit sélectionné")
         use_credit_button.clicked.connect(self.use_credit)
@@ -560,6 +569,8 @@ class ClientDetailWidget(QWidget):
         self.documents_table.setColumnCount(2)
         self.documents_table.setHorizontalHeaderLabels(["Nom du Document", "Date d'ajout"])
         self.documents_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.documents_table.setAlternatingRowColors(True)
+        self.documents_table.setStyleSheet("alternate-background-color: #f5f5f5;")
         self.documents_table.itemDoubleClicked.connect(self.open_document)
         layout.addWidget(self.documents_table)
         add_doc_button = QPushButton("➕ Ajouter un document")

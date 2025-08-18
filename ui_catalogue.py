@@ -29,6 +29,8 @@ class CataloguePage(QWidget):
             table.setColumnCount(2)
             table.setHorizontalHeaderLabels(["Nom", "Prix (€)"])
             table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+            table.setAlternatingRowColors(True)
+            table.setStyleSheet("alternate-background-color: #f5f5f5;")
             column_layout.addWidget(table)
 
             buttons_row = QHBoxLayout()
