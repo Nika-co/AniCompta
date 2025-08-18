@@ -33,6 +33,8 @@ class FacturesPage(QWidget):
         self.factures_table.setHorizontalHeaderLabels(["ID", "Numéro", "Client", "Date", "Total (€)", "Statut"])
         self.factures_table.setColumnHidden(0, True)
         self.factures_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.factures_table.setAlternatingRowColors(True)
+        self.factures_table.setStyleSheet("alternate-background-color: #f5f5f5;")
         self.factures_table.itemSelectionChanged.connect(self.update_button_state)
         self.layout.addWidget(self.factures_table)
 
