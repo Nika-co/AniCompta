@@ -9,6 +9,7 @@ from ui_clients import ClientsPage, ClientsListWidget
 from ui_devis import DevisPage
 from ui_factures import FacturesPage
 from ui_settings import SettingsPage
+from ui_catalogue import CataloguePage
 
 STYLESHEET = """
     QWidget {
@@ -92,25 +93,33 @@ class MainWindow(QMainWindow):
         self.settings_page = SettingsPage()
         self.clients_page = ClientsPage()
         self.dashboard_page = DashboardPage(self.switch_to_clients, self.switch_to_devis)
-        
+        self.catalogue_page = CataloguePage()
+
         self.pages_widget.addWidget(self.dashboard_page)
         self.pages_widget.addWidget(self.clients_page)
         self.pages_widget.addWidget(self.devis_page)
         self.pages_widget.addWidget(self.factures_page)
+        self.pages_widget.addWidget(self.catalogue_page)
         self.pages_widget.addWidget(QLabel("Page Comptabilité (en construction)"))
         self.pages_widget.addWidget(self.settings_page)
 
         buttons_info = {
-            "Tableau de Bord": 0, "Clients": 1, "Devis": 2,
-            "Factures": 3, "Comptabilité": 4, "Paramètres": 5
+            "Tableau de Bord": 0,
+            "Clients": 1,
+            "Devis": 2,
+            "Factures": 3,
+            "Catalogue": 4,
+            "Comptabilité": 5,
+            "Paramètres": 6,
         }
         icon_map = {
             "Tableau de Bord": QStyle.StandardPixmap.SP_ComputerIcon,
             "Clients": QStyle.StandardPixmap.SP_DirHomeIcon,
             "Devis": QStyle.StandardPixmap.SP_FileIcon,
             "Factures": QStyle.StandardPixmap.SP_FileLinkIcon,
+            "Catalogue": QStyle.StandardPixmap.SP_DirOpenIcon,
             "Comptabilité": QStyle.StandardPixmap.SP_FileDialogDetailedView,
-            "Paramètres": QStyle.StandardPixmap.SP_MessageBoxInformation
+            "Paramètres": QStyle.StandardPixmap.SP_MessageBoxInformation,
         }
         
         self.nav_buttons_group = QButtonGroup(self)
