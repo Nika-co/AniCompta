@@ -79,6 +79,8 @@ class CataloguePage(QWidget):
         self.produits_table.setColumnCount(5)
         self.produits_table.setHorizontalHeaderLabels(["Nom", "Prix (€)", "Type", "Suivi ?", "Nb Séances"])
         self.produits_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.produits_table.setAlternatingRowColors(True)
+        self.produits_table.setStyleSheet("alternate-background-color: #f5f5f5;")
         self.layout.addWidget(self.produits_table)
         
         self.load_produits()

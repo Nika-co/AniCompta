@@ -2,13 +2,13 @@ import sqlite3
 import os
 import shutil
 from datetime import datetime
-from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QStackedWidget, 
-                             QLabel, QTableWidget, QTableWidgetItem, QFormLayout, QLineEdit, 
-                             QMessageBox, QTextEdit, QTabWidget, QHeaderView, 
+from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QStackedWidget,
+                             QLabel, QTableWidget, QTableWidgetItem, QFormLayout, QLineEdit,
+                             QMessageBox, QTextEdit, QTabWidget, QHeaderView,
                              QInputDialog, QSplitter, QDialog, QDialogButtonBox,
                              QDateEdit, QRadioButton, QDoubleSpinBox, QButtonGroup, QFileDialog,
-                             QFrame, QScrollArea, QListWidget, QListWidgetItem)
-from PyQt6.QtGui import QFont
+                             QFrame, QScrollArea, QListWidget, QListWidgetItem, QGraphicsDropShadowEffect)
+from PyQt6.QtGui import QFont, QColor
 from PyQt6.QtCore import Qt, QDate
 
 class DocumentCardWidget(QFrame):
@@ -26,9 +26,15 @@ class DocumentCardWidget(QFrame):
         statut_color = statut_colors.get(statut, "#000000")
 
         self.setStyleSheet(f"""
-            QFrame {{ border: 1px solid #e0e0e0; border-radius: 5px; background-color: white; }}
+            QFrame {{ border: 1px solid #444; border-radius: 6px; background-color: #2b2b2b; }}
             #statutLabel {{ color: {statut_color}; font-weight: bold; }}
         """)
+
+        shadow = QGraphicsDropShadowEffect(self)
+        shadow.setBlurRadius(10)
+        shadow.setOffset(0, 0)
+        shadow.setColor(QColor(0, 0, 0, 160))
+        self.setGraphicsEffect(shadow)
 
         main_layout = QHBoxLayout(self)
         info_layout = QVBoxLayout()
@@ -70,9 +76,15 @@ class ClientListCardWidget(QFrame):
         main_layout.addWidget(tel_label)
         
         self.setStyleSheet("""
-            QFrame {{ border: 1px solid #e0e0e0; border-radius: 5px; background-color: white; padding: 8px; }}
-            QFrame:hover {{ background-color: #f5f5f5; }}
+            QFrame { border: 1px solid #444; border-radius: 6px; background-color: #2b2b2b; padding: 8px; }
+            QFrame:hover { background-color: #323232; }
         """)
+
+        shadow = QGraphicsDropShadowEffect(self)
+        shadow.setBlurRadius(8)
+        shadow.setOffset(0, 0)
+        shadow.setColor(QColor(0, 0, 0, 160))
+        self.setGraphicsEffect(shadow)
 
     def get_searchable_text(self):
         return f"{self.nom} {self.prenom} {self.email} {self.telephone}".lower()
@@ -410,7 +422,12 @@ class AddClientDialog(QDialog):
         }
         missing_fields = [label for key, label in required_fields.items() if not data[key]]
         if missing_fields:
-            QMessageBox.warning(self, "Champs Manquants", f"Les champs suivants sont obligatoires :\n\n- {'\n- '.join(missing_fields)}")
+            missing_list = "\n- ".join(missing_fields)
+            QMessageBox.warning(
+                self,
+                "Champs Manquants",
+                f"Les champs suivants sont obligatoires :\n\n- {missing_list}"
+            )
             return
         super().accept()
 
@@ -492,6 +509,8 @@ class ClientDetailWidget(QWidget):
         self.animaux_table.setHorizontalHeaderLabels(["ID", "Nom", "Espèce", "Race"])
         self.animaux_table.setColumnHidden(0, True)
         self.animaux_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.animaux_table.setAlternatingRowColors(True)
+        self.animaux_table.setStyleSheet("alternate-background-color: #f5f5f5;")
         self.animaux_table.itemSelectionChanged.connect(self.update_animal_buttons_state)
         layout.addWidget(self.animaux_table)
         
@@ -546,6 +565,8 @@ class ClientDetailWidget(QWidget):
         self.credits_table.setColumnCount(4)
         self.credits_table.setHorizontalHeaderLabels(["Crédit", "Valeur Restante", "Valeur Initiale", "Date d'achat"])
         self.credits_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.credits_table.setAlternatingRowColors(True)
+        self.credits_table.setStyleSheet("alternate-background-color: #f5f5f5;")
         layout.addWidget(self.credits_table)
         use_credit_button = QPushButton("➖ Utiliser le crédit sélectionné")
         use_credit_button.clicked.connect(self.use_credit)
@@ -560,6 +581,8 @@ class ClientDetailWidget(QWidget):
         self.documents_table.setColumnCount(2)
         self.documents_table.setHorizontalHeaderLabels(["Nom du Document", "Date d'ajout"])
         self.documents_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.documents_table.setAlternatingRowColors(True)
+        self.documents_table.setStyleSheet("alternate-background-color: #f5f5f5;")
         self.documents_table.itemDoubleClicked.connect(self.open_document)
         layout.addWidget(self.documents_table)
         add_doc_button = QPushButton("➕ Ajouter un document")

@@ -1,6 +1,18 @@
 import sys
-from PyQt6.QtWidgets import QApplication, QMainWindow, QWidget, QHBoxLayout, QVBoxLayout, QPushButton, QStackedWidget, QLabel, QStyle, QButtonGroup
-from PyQt6.QtGui import QFont, QIcon
+from PyQt6.QtWidgets import (
+    QApplication,
+    QMainWindow,
+    QWidget,
+    QHBoxLayout,
+    QVBoxLayout,
+    QPushButton,
+    QStackedWidget,
+    QLabel,
+    QStyle,
+    QButtonGroup,
+)
+from PyQt6.QtGui import QFont, QIcon, QPalette, QColor
+from PyQt6.QtCore import Qt
 
 # On importe nos modules personnalisés
 from database import setup_database
@@ -15,34 +27,35 @@ STYLESHEET = """
     QWidget {
         font-family: Segoe UI;
         font-size: 10pt;
+        color: #f0f0f0;
     }
     #NavBar {
-        background-color: #e8eaf6;
+        background-color: #2b2b2b;
     }
     #AppName {
         font-size: 16pt;
         font-weight: bold;
-        color: #3f51b5;
+        color: #ffffff;
         padding-bottom: 10px;
     }
     #NavBar QPushButton {
-        background-color: #e8eaf6;
+        background-color: transparent;
         border: none;
         padding: 10px;
         text-align: left;
         font-size: 11pt;
-        color: #3f51b5;
+        color: #f0f0f0;
         border-radius: 5px;
     }
     #NavBar QPushButton:hover {
-        background-color: #c5cae9;
+        background-color: #3d3d3d;
     }
     #NavBar QPushButton:checked {
-        background-color: #3f51b5;
+        background-color: #0078d7;
         color: white;
     }
     QPushButton {
-        background-color: #3f51b5;
+        background-color: #0078d7;
         color: white;
         border-radius: 4px;
         padding: 8px 12px;
@@ -50,20 +63,26 @@ STYLESHEET = """
         font-weight: bold;
     }
     QPushButton:hover {
-        background-color: #303f9f;
+        background-color: #005a9e;
     }
     QLabel[objectName="pageTitle"] {
         font-size: 16pt;
         font-weight: bold;
-        color: #303f9f;
+        color: #ffffff;
         padding-bottom: 10px;
     }
     QHeaderView::section {
-        background-color: #c5cae9;
+        background-color: #3d3d3d;
         padding: 4px;
-        border: 1px solid #aab2d7;
+        border: 1px solid #5d5d5d;
         font-size: 10pt;
         font-weight: bold;
+    }
+    QTableView {
+        background-color: #232323;
+        alternate-background-color: #2d2d2d;
+        gridline-color: #3d3d3d;
+        selection-background-color: #0078d7;
     }
 """
 
@@ -162,6 +181,22 @@ class MainWindow(QMainWindow):
 if __name__ == "__main__":
     setup_database()
     app = QApplication(sys.argv)
+    app.setStyle("Fusion")
+    palette = QPalette()
+    palette.setColor(QPalette.ColorRole.Window, QColor(45, 45, 45))
+    palette.setColor(QPalette.ColorRole.WindowText, Qt.GlobalColor.white)
+    palette.setColor(QPalette.ColorRole.Base, QColor(35, 35, 35))
+    palette.setColor(QPalette.ColorRole.AlternateBase, QColor(45, 45, 45))
+    palette.setColor(QPalette.ColorRole.ToolTipBase, Qt.GlobalColor.white)
+    palette.setColor(QPalette.ColorRole.ToolTipText, Qt.GlobalColor.white)
+    palette.setColor(QPalette.ColorRole.Text, Qt.GlobalColor.white)
+    palette.setColor(QPalette.ColorRole.Button, QColor(45, 45, 45))
+    palette.setColor(QPalette.ColorRole.ButtonText, Qt.GlobalColor.white)
+    palette.setColor(QPalette.ColorRole.BrightText, Qt.GlobalColor.red)
+    palette.setColor(QPalette.ColorRole.Link, QColor(0, 122, 204))
+    palette.setColor(QPalette.ColorRole.Highlight, QColor(0, 122, 204))
+    palette.setColor(QPalette.ColorRole.HighlightedText, Qt.GlobalColor.black)
+    app.setPalette(palette)
     app.setStyleSheet(STYLESHEET)
     window = MainWindow()
     window.show()
