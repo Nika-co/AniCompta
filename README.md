@@ -19,6 +19,7 @@ Génération de documents PDF professionnels.
 Catalogue de Services
 Module de paramétrage pour définir tes prestations (séances, forfaits, frais).
 → Gain de temps lors de la création de devis/factures.
+Une page dédiée dans l'application permet désormais de gérer facilement les cours, forfaits et options.
 
 Suivi de Crédits Spécialisé
 
